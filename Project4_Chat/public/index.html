@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Northline — студия с чатом поддержки</title>
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="ui.css" />
+    <script src="ui.js" defer></script>
+    <script src="/socket.io/socket.io.js" defer></script>
+    <script src="visitor.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+    <div id="ui-status" class="sr-only" role="status" aria-atomic="true"></div>
+    <header class="wrap header">
+      <a class="brand" href="/">northline<span>ЦИФРОВАЯ СТУДИЯ</span></a>
+      <nav>
+        <a href="#work">Наш подход</a
+        ><a href="operator.html">Панель оператора</a>
+      </nav>
+    </header>
+    <main id="main-content" tabindex="-1" class="wrap">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">ПРОСТО. ПОНЯТНО. ПО ДЕЛУ.</p>
+          <h1>Хороший проект<br />начинается<br />с диалога.</h1>
+          <p>
+            Помогаем бизнесу создавать понятные цифровые продукты. Обсудим идею,
+            найдём решение и пройдём путь до запуска вместе.
+          </p>
+          <button id="hero-chat" class="button">Обсудить задачу</button
+          ><small
+            >Это демонстрационный сайт. Сообщения поступают в локальную панель
+            оператора.</small
+          >
+        </div>
+        <div class="hero-art">
+          <div class="paper paper-one">
+            <span>СТРАТЕГИЯ</span>
+            <h2>Сначала<br />правильные вопросы.</h2>
+            <div class="art-line"></div>
+            <div class="art-line short"></div>
+            <b>Диалог — часть процесса.</b>
+          </div>
+          <div class="paper paper-two">
+            <span>НА СВЯЗИ</span>
+            <p>Давайте создадим<br />что-то полезное.</p>
+            <strong>✦</strong>
+          </div>
+        </div>
+      </section>
+      <section class="features" id="work">
+        <article>
+          <span>01 / ИССЛЕДУЕМ</span>
+          <h2>Понимаем задачу</h2>
+          <p>Слушаем, уточняем и согласуем результат до начала работы.</p>
+        </article>
+        <article>
+          <span>02 / ПРОЕКТИРУЕМ</span>
+          <h2>Упрощаем сложное</h2>
+          <p>Находим структуру, в которой удобно людям и бизнесу.</p>
+        </article>
+        <article>
+          <span>03 / СОЗДАЁМ</span>
+          <h2>Доводим до запуска</h2>
+          <p>Проверяем детали и остаёмся рядом на каждом этапе.</p>
+        </article>
+      </section>
+    </main>
+    <footer class="wrap">
+      Учебный проект Pulse Support · Node.js / Socket.IO / SQLite
+    </footer>
+    <button
+      id="chat-toggle"
+      class="chat-toggle"
+      aria-controls="chat-widget"
+      aria-expanded="false"
+    >
+      ◌ <span>Напишите нам</span>
+    </button>
+    <section id="chat-widget" class="widget" aria-label="Чат поддержки" hidden>
+      <header class="widget-header">
+        <div>
+          <span class="support-avatar">N</span>
+          <div>
+            <strong>Команда Northline</strong
+            ><small id="connection-status" role="status"
+              >Локальный чат поддержки</small
+            >
+          </div>
+        </div>
+        <button id="close-chat" class="icon-button" aria-label="Свернуть чат">
+          ×
+        </button>
+      </header>
+      <div id="intro-view" class="intro-view">
+        <span class="welcome-icon">✦</span>
+        <h2>Привет! Чем помочь?</h2>
+        <p>
+          Представьтесь и напишите вопрос. Оператор ответит из соседнего окна.
+        </p>
+        <form id="name-form">
+          <label for="visitor-name">Ваше имя</label
+          ><input
+            id="visitor-name"
+            maxlength="80"
+            required
+            placeholder="Например, Анна"
+            name="visitor-name"
+            autocomplete="name"
+          /><button class="button full">Начать разговор</button>
+        </form>
+      </div>
+      <div id="conversation-view" hidden>
+        <div
+          id="chat-log"
+          class="message-log"
+          role="log"
+          aria-live="polite"
+          aria-label="История сообщений"
+        ></div>
+        <p id="closed-status" class="closed" hidden>
+          Диалог закрыт оператором. Можно начать новый разговор.
+        </p>
+        <form id="message-form" class="message-form">
+          <label for="message-input" class="sr-only">Сообщение</label
+          ><input
+            id="message-input"
+            required
+            maxlength="2000"
+            placeholder="Напишите сообщение…"
+            autocomplete="off"
+            name="message-input"
+          /><button id="send-message" aria-label="Отправить сообщение">
+            Отправить
+          </button>
+        </form>
+        <button id="new-conversation" class="text-button" hidden>
+          Начать новый разговор
+        </button>
+      </div>
+      <p id="chat-error" class="error" role="alert"></p>
+      <div class="widget-footer">
+        Учебное демо · история сохраняется в SQLite
+      </div>
+    </section>
+  </body>
+</html>

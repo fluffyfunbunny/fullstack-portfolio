@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Freelance Desk — учебная Mini-CRM для клиентов, проектов и оплат"
+    />
+    <title>Freelance Desk — Mini-CRM</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="ui.css" />
+    <script src="ui.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+    <div id="ui-status" class="sr-only" role="status" aria-atomic="true"></div>
+    <div id="auth-view" class="auth-layout">
+      <section class="auth-story">
+        <a class="brand" href="/">▦ <span>Freelance Desk</span></a>
+        <div>
+          <p class="eyebrow">ВАША РАБОТА. В ПОРЯДКЕ.</p>
+          <h1>Больше ясности.<br />Меньше рутины.</h1>
+          <p>
+            Клиенты, проекты и оплаты в одном рабочем пространстве. Освободите
+            время для того, что умеете лучше всего.
+          </p>
+          <div class="story-card">
+            <span>Проект согласован</span
+            ><strong>Всё готово к следующему шагу</strong>
+            <div class="story-bars"><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <small>Учебный fullstack-проект · все примеры вымышлены</small>
+      </section>
+      <section class="auth-form-wrap">
+        <div class="auth-box" role="main" aria-label="Вход в CRM">
+          <p class="eyebrow">РАБОЧЕЕ ПРОСТРАНСТВО</p>
+          <h2 id="auth-title">С возвращением</h2>
+          <p class="muted" id="auth-subtitle">
+            Войдите, чтобы продолжить работу с проектами.
+          </p>
+          <form id="auth-form">
+            <div id="name-row" hidden>
+              <label for="auth-name">Ваше имя</label
+              ><input
+                id="auth-name"
+                maxlength="100"
+                autocomplete="name"
+                name="auth-name"
+              />
+            </div>
+            <label for="auth-email">Email</label
+            ><input
+              id="auth-email"
+              type="email"
+              required
+              maxlength="200"
+              autocomplete="username"
+              placeholder="you@studio.ru"
+              name="auth-email"
+              spellcheck="false"
+            /><label for="auth-password">Пароль</label
+            ><input
+              id="auth-password"
+              type="password"
+              required
+              minlength="10"
+              maxlength="128"
+              autocomplete="current-password"
+              placeholder="Не менее 10 символов"
+              name="auth-password"
+            /><button class="button full" id="auth-submit" type="submit">
+              Войти в пространство
+            </button>
+            <p id="auth-error" class="error" role="alert"></p>
+          </form>
+          <button type="button" class="text-button" id="auth-toggle">
+            Создать новый аккаунт
+          </button>
+          <div class="demo-box">
+            <b>Посмотреть проект в действии</b>
+            <p>
+              Демо содержит 4 клиента и 6 заказов. Настоящих персональных данных
+              нет.
+            </p>
+            <button type="button" id="demo-fill" class="button secondary full">
+              Заполнить демо-доступ</button
+            ><small>demo@studio.local · DemoCRM2026!</small>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div id="workspace" class="workspace" hidden>
+      <aside class="sidebar">
+        <a class="brand" href="/"
+          >▦ <span>Freelance<br />Desk</span></a
+        >
+        <p class="nav-label">ПРОСТРАНСТВО</p>
+        <nav aria-label="Разделы">
+          <button type="button" data-view="dashboard" class="nav-item selected">
+            <span>◫</span> Обзор</button
+          ><button type="button" data-view="orders" class="nav-item">
+            <span>▤</span> Заказы <b id="nav-order-count">0</b></button
+          ><button type="button" data-view="clients" class="nav-item">
+            <span>♧</span> Клиенты <b id="nav-client-count">0</b>
+          </button>
+        </nav>
+        <div class="sidebar-note">
+          <span class="mini-logo">✦</span>
+          <h3>Место для вашей работы</h3>
+          <p>Согласуйте следующий шаг и держите проекты в движении.</p>
+        </div>
+        <div class="profile">
+          <span id="user-avatar" class="avatar">Г</span>
+          <div>
+            <b id="user-name">Пользователь</b><small>Личное пространство</small>
+          </div>
+          <button id="logout" title="Выйти" aria-label="Выйти" type="button">
+            ⏻
+          </button>
+        </div>
+      </aside>
+      <main id="main-content" tabindex="-1" class="main">
+        <header class="topbar">
+          <span
+            >Моё пространство <span class="muted">/</span>
+            <b id="breadcrumb">Обзор</b></span
+          ><span class="demo-tag">Учебный проект</span>
+        </header>
+        <div class="page">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow" id="page-eyebrow">ВСЁ ВАЖНОЕ — РЯДОМ</p>
+              <h1 id="page-title">Обзор пространства</h1>
+              <p class="muted" id="page-subtitle">
+                Как идут проекты и что требует внимания.
+              </p>
+            </div>
+            <button type="button" id="primary-create" class="button">
+              + Новый заказ
+            </button>
+          </div>
+          <div id="page-error" class="error" role="alert"></div>
+          <section id="dashboard-panel">
+            <div class="metrics">
+              <article>
+                <span>Стоимость заказов</span
+                ><strong id="metric-revenue">0 ₽</strong
+                ><small>Без отменённых заказов</small>
+              </article>
+              <article>
+                <span>Получено оплат</span
+                ><strong id="metric-received">0 ₽</strong
+                ><small>До налогов и расходов</small>
+              </article>
+              <article>
+                <span>Ожидается по активным</span
+                ><strong id="metric-outstanding">0 ₽</strong
+                ><small>Остаток согласованных сумм</small>
+              </article>
+              <article class="accent-metric">
+                <span>В работе</span><strong id="metric-active">0</strong
+                ><small id="metric-clients">0 клиентов в пространстве</small>
+              </article>
+            </div>
+            <div class="overview-grid">
+              <section class="panel">
+                <div class="panel-heading">
+                  <div>
+                    <h2>Проекты в движении</h2>
+                    <p class="muted">Последние добавленные заказы</p>
+                  </div>
+                  <button
+                    class="text-button"
+                    type="button"
+                    id="show-all-orders"
+                  >
+                    Все заказы
+                  </button>
+                </div>
+                <div id="recent-orders" class="recent-list"></div>
+              </section>
+              <section class="panel pipeline">
+                <h2>По этапам</h2>
+                <p class="muted">Распределение всех заказов</p>
+                <div id="status-chart"></div>
+                <div class="insight">
+                  <b>Следующий шаг</b>
+                  <p>
+                    Добавьте дату и критерий результата в каждый заказ — так
+                    проще соблюдать договорённости.
+                  </p>
+                </div>
+              </section>
+            </div>
+            <section class="panel clients-strip">
+              <div class="panel-heading">
+                <div>
+                  <h2>Ваши клиенты</h2>
+                  <p class="muted">Люди и команды, с которыми вы работаете</p>
+                </div>
+                <button class="text-button" id="show-all-clients" type="button">
+                  Открыть клиентов
+                </button>
+              </div>
+              <div id="dashboard-clients" class="client-mini-grid"></div>
+            </section>
+          </section>
+          <section id="orders-panel" hidden>
+            <div class="filters">
+              <label class="search-label" for="orders-search"
+                >Поиск заказа<input
+                  id="orders-search"
+                  type="search"
+                  placeholder="Проект или клиент"
+                  name="orders-search" /></label
+              ><label for="orders-status"
+                >Статус<select id="orders-status" name="orders-status">
+                  <option value="">Все статусы</option>
+                  <option value="new">Новый</option>
+                  <option value="active">В работе</option>
+                  <option value="review">На проверке</option>
+                  <option value="completed">Завершён</option>
+                  <option value="cancelled">Отменён</option>
+                </select></label
+              >
+            </div>
+            <div class="panel table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Проект / клиент</th>
+                    <th>Статус</th>
+                    <th>Стоимость / оплачено</th>
+                    <th>Срок</th>
+                    <th>Действия</th>
+                  </tr>
+                </thead>
+                <tbody id="orders-body"></tbody>
+              </table>
+              <p id="orders-empty" class="empty" hidden>
+                Заказов пока нет. Добавьте клиента и первый проект.
+              </p>
+            </div>
+          </section>
+          <section id="clients-panel" hidden>
+            <label class="search-label client-search" for="clients-search"
+              >Поиск клиента<input
+                id="clients-search"
+                type="search"
+                placeholder="Имя, компания или email"
+                name="clients-search"
+            /></label>
+            <div id="clients-grid" class="client-grid"></div>
+            <p id="clients-empty" class="empty" hidden>
+              Клиентов пока нет. Добавьте первого.
+            </p>
+          </section>
+          <footer>
+            Freelance Desk · Express + SQLite + Vanilla JS
+            <span>Данные хранятся на сервере</span>
+          </footer>
+        </div>
+      </main>
+    </div>
+    <dialog id="editor" aria-labelledby="editor-title">
+      <form id="editor-form">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">РАБОЧЕЕ ПРОСТРАНСТВО</p>
+            <h2 id="editor-title">Новая запись</h2>
+          </div>
+          <button
+            type="button"
+            id="close-editor"
+            class="icon-button"
+            aria-label="Закрыть"
+          >
+            ×
+          </button>
+        </div>
+        <div id="client-fields">
+          <label for="client-name">Имя клиента *</label
+          ><input id="client-name" maxlength="100" name="client-name" /><label
+            for="client-company"
+            >Компания</label
+          ><input id="client-company" maxlength="100" name="client-company" />
+          <div class="form-grid">
+            <div>
+              <label for="client-email">Email</label
+              ><input
+                id="client-email"
+                type="email"
+                maxlength="200"
+                name="client-email"
+                spellcheck="false"
+                autocomplete="email"
+              />
+            </div>
+            <div>
+              <label for="client-phone">Телефон</label
+              ><input
+                id="client-phone"
+                maxlength="50"
+                name="client-phone"
+                type="tel"
+                inputmode="tel"
+              />
+            </div>
+          </div>
+          <label for="client-notes">Заметки</label
+          ><textarea
+            id="client-notes"
+            rows="3"
+            maxlength="2000"
+            name="client-notes"
+          ></textarea>
+        </div>
+        <div id="order-fields" hidden>
+          <label for="order-title">Название проекта *</label
+          ><input id="order-title" maxlength="160" name="order-title" /><label
+            for="order-client"
+            >Клиент *</label
+          ><select id="order-client" name="order-client"></select>
+          <div class="form-grid">
+            <div>
+              <label for="order-status">Статус</label
+              ><select id="order-status" name="order-status">
+                <option value="new">Новый</option>
+                <option value="active">В работе</option>
+                <option value="review">На проверке</option>
+                <option value="completed">Завершён</option>
+                <option value="cancelled">Отменён</option>
+              </select>
+            </div>
+            <div>
+              <label for="order-date">Срок</label
+              ><input id="order-date" type="date" name="order-date" />
+            </div>
+            <div>
+              <label for="order-amount">Стоимость, ₽ *</label
+              ><input
+                id="order-amount"
+                type="number"
+                min="0"
+                max="1000000000"
+                step="0.01"
+                name="order-amount"
+              />
+            </div>
+            <div>
+              <label for="order-paid">Получено, ₽</label
+              ><input
+                id="order-paid"
+                type="number"
+                min="0"
+                max="1000000000"
+                step="0.01"
+                name="order-paid"
+              />
+            </div>
+          </div>
+          <label for="order-notes">Описание и критерий результата</label
+          ><textarea
+            id="order-notes"
+            rows="3"
+            maxlength="2000"
+            name="order-notes"
+          ></textarea>
+        </div>
+        <p id="editor-error" class="error" role="alert"></p>
+        <div class="dialog-actions">
+          <button class="button secondary" type="button" id="cancel-editor">
+            Отмена</button
+          ><button class="button" type="submit" id="save-editor">
+            Сохранить
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <div id="toast" class="toast" role="status"></div>
+  </body>
+</html>

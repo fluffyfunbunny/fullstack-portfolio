@@ -1,0 +1,14 @@
+{
+  "name": "portfolio-refactor-qa",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "audit": "node audit-browser.cjs ../.. final",
+    "flows": "node regression.cjs ../..",
+    "chat": "node chat-regressions.cjs"
+  },
+  "dependencies": {
+    "axe-core": "4.14.1",
+    "playwright-core": "1.65.1"
+  }
+}

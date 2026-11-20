@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Atlas — SaaS Admin Panel</title>
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="ui.css" />
+    <script src="ui.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+    <div id="ui-status" class="sr-only" role="status" aria-atomic="true"></div>
+    <div id="auth-view" class="auth-view">
+      <section class="auth-brand">
+        <a class="brand" href="/">▧ atlas<span>WORKSPACE</span></a>
+        <div>
+          <p class="eyebrow">ПРОСТРАНСТВО ДЛЯ ВАШЕЙ КОМАНДЫ</p>
+          <h1>Данные под рукой.<br />Доступ под контролем.</h1>
+          <p>
+            Следите за результатами и управляйте командой в одном рабочем
+            пространстве.
+          </p>
+          <div class="roles-art">
+            <div>
+              <span>ADMIN</span><strong>Контроль<br />и управление</strong
+              ><small>Команда · роли · статусы</small>
+            </div>
+            <div>
+              <span>MANAGER</span><strong>Ясная картина<br />результатов</strong
+              ><small>Обзор · статистика</small>
+            </div>
+          </div>
+        </div>
+        <small>Учебный fullstack-проект на демонстрационных данных</small>
+      </section>
+      <section
+        class="auth-form-section"
+        role="main"
+        aria-label="Вход в рабочее пространство"
+      >
+        <form id="login-form">
+          <p class="eyebrow">ATLAS WORKSPACE</p>
+          <h2>Добро пожаловать</h2>
+          <p class="muted">Войдите в своё рабочее пространство.</p>
+          <label for="email">Email</label
+          ><input
+            id="email"
+            type="email"
+            autocomplete="username"
+            required
+            placeholder="you@company.ru"
+            name="email"
+            spellcheck="false"
+          /><label for="password">Пароль</label
+          ><input
+            id="password"
+            type="password"
+            autocomplete="current-password"
+            required
+            name="password"
+          /><button id="login-submit" class="button full">Войти</button>
+          <p id="login-error" class="error" role="alert"></p>
+          <div class="demo-access">
+            <b>Посмотреть разные роли</b>
+            <p>Все аккаунты и показатели учебные.</p>
+            <div>
+              <button id="demo-admin" type="button" class="button secondary">
+                Демо Admin</button
+              ><button id="demo-manager" type="button" class="button secondary">
+                Демо Manager
+              </button>
+            </div>
+          </div>
+        </form>
+      </section>
+    </div>
+    <div id="app-view" class="app-view" hidden>
+      <aside class="sidebar">
+        <a class="brand" href="/">▧ atlas<span>WORKSPACE</span></a>
+        <p class="nav-label">РАБОЧЕЕ ПРОСТРАНСТВО</p>
+        <nav>
+          <button data-view="dashboard" class="nav-item selected">
+            ◫ <span>Обзор</span></button
+          ><button id="users-nav" data-view="users" class="nav-item">
+            ♧ <span>Пользователи</span>
+          </button>
+        </nav>
+        <div class="role-note">
+          <span id="role-label">Admin</span>
+          <p id="role-description">Полный доступ к пространству</p>
+        </div>
+        <div class="profile">
+          <span id="avatar" class="avatar">A</span>
+          <div><b id="user-name"></b><small id="user-role"></small></div>
+          <button id="logout" class="icon-button" aria-label="Выйти">⏻</button>
+        </div>
+      </aside>
+      <main id="main-content" tabindex="-1">
+        <header class="topbar">
+          <span
+            >Atlas Workspace <b>/</b>
+            <strong id="breadcrumb">Обзор</strong></span
+          ><span class="demo-badge">Демонстрационные данные</span>
+        </header>
+        <div class="page">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">ЕДИНАЯ КАРТИНА РЕЗУЛЬТАТОВ</p>
+              <h1 id="page-title">Обзор пространства</h1>
+              <p id="page-subtitle" class="muted">
+                Команда, проекты и динамика работы.
+              </p>
+            </div>
+            <button id="refresh" class="button secondary">
+              Обновить данные
+            </button>
+          </div>
+          <p id="page-error" class="error" role="alert"></p>
+          <section id="dashboard-panel">
+            <div class="metrics">
+              <article>
+                <span>Выручка завершённых проектов</span
+                ><strong id="metric-earned"></strong
+                ><small>Демонстрационная история</small>
+              </article>
+              <article>
+                <span>Активных проектов</span
+                ><strong id="metric-projects"></strong
+                ><small>В работе и на проверке</small>
+              </article>
+              <article>
+                <span>Активных пользователей</span
+                ><strong id="metric-users"></strong
+                ><small id="metric-user-total"></small>
+              </article>
+              <article>
+                <span>Заблокировано</span><strong id="metric-blocked"></strong
+                ><small>Доступ к системе отключён</small>
+              </article>
+            </div>
+            <div class="charts">
+              <section class="panel">
+                <div class="panel-heading">
+                  <div>
+                    <h2>Динамика результатов</h2>
+                    <p>Завершённые проекты по месяцам</p>
+                  </div>
+                  <span class="small-tag">Последние 6 месяцев</span>
+                </div>
+                <div id="revenue-chart" class="revenue-chart"></div>
+              </section>
+              <section class="panel">
+                <h2>Этапы проектов</h2>
+                <p class="muted">Общий объём демонстрационной работы</p>
+                <div id="status-chart"></div>
+              </section>
+            </div>
+            <section class="panel activity">
+              <h2>Последние события</h2>
+              <p class="muted">Изменения в рабочем пространстве</p>
+              <div id="activity-list"></div>
+            </section>
+          </section>
+          <section id="users-panel" hidden>
+            <div class="users-toolbar">
+              <label for="user-search"
+                >Поиск по имени или email<input
+                  id="user-search"
+                  type="search"
+                  placeholder="Найти пользователя"
+                  maxlength="100"
+                  name="user-search" /></label
+              ><button id="add-user" class="button">
+                + Новый пользователь
+              </button>
+            </div>
+            <div class="panel table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Пользователь</th>
+                    <th>Роль</th>
+                    <th>Статус</th>
+                    <th>Добавлен</th>
+                    <th>Действия</th>
+                  </tr>
+                </thead>
+                <tbody id="users-body"></tbody>
+              </table>
+              <p id="users-empty" class="empty" hidden>
+                Пользователей не найдено. Очистите поиск или добавьте
+                пользователя.
+              </p>
+            </div>
+            <div class="pagination">
+              <button id="prev-page" class="button secondary">Назад</button
+              ><span id="page-number" role="status"></span
+              ><button id="next-page" class="button secondary">Далее</button>
+            </div>
+          </section>
+          <footer>
+            Atlas · Express / SQLite / Vanilla JS<span
+              >Права проверяются на сервере</span
+            >
+          </footer>
+        </div>
+      </main>
+    </div>
+    <dialog id="user-dialog" aria-labelledby="user-dialog-title">
+      <form id="user-form">
+        <div class="dialog-heading">
+          <h2 id="user-dialog-title">Новый пользователь</h2>
+          <button
+            id="close-user"
+            type="button"
+            class="icon-button"
+            aria-label="Закрыть"
+          >
+            ×
+          </button>
+        </div>
+        <label for="edit-name">Имя</label
+        ><input
+          id="edit-name"
+          required
+          maxlength="100"
+          name="edit-name"
+        /><label for="edit-email">Email</label
+        ><input
+          id="edit-email"
+          required
+          type="email"
+          maxlength="200"
+          name="edit-email"
+          spellcheck="false"
+          autocomplete="email"
+        />
+        <div class="form-grid">
+          <div>
+            <label for="edit-role">Роль</label
+            ><select id="edit-role" name="edit-role">
+              <option value="manager">Manager</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+          <div>
+            <label for="edit-status">Статус</label
+            ><select id="edit-status" name="edit-status">
+              <option value="active">Активен</option>
+              <option value="blocked">Заблокирован</option>
+            </select>
+          </div>
+        </div>
+        <label for="edit-password">Пароль</label
+        ><input
+          id="edit-password"
+          type="password"
+          minlength="10"
+          maxlength="128"
+          autocomplete="new-password"
+          name="edit-password"
+          aria-describedby="password-hint"
+        />
+        <p id="password-hint" class="muted">Минимум 10 символов.</p>
+        <p id="user-error" class="error" role="alert"></p>
+        <div class="dialog-actions">
+          <button class="button secondary" type="button" id="cancel-user">
+            Отмена</button
+          ><button class="button" id="save-user">Сохранить</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="toast" class="toast" role="status"></div>
+  </body>
+</html>

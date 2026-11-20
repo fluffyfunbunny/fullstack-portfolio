@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>FORM — предметы для жизни</title>
+    <meta
+      name="description"
+      content="Учебный API-каталог мебели и предметов для дома: фильтры, корзина и управление ассортиментом"
+    />
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="ui.css" />
+    <script src="ui.js" defer></script>
+    <script src="common.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+    <div id="ui-status" class="sr-only" role="status" aria-atomic="true"></div>
+    <header class="wrap header">
+      <a class="brand form-brand" href="/"
+        >FORM<span>ПРЕДМЕТЫ ДЛЯ ЖИЗНИ</span></a
+      >
+      <nav>
+        <a href="#catalog">Коллекция</a
+        ><button class="text-button" id="admin-link">Управление</button
+        ><button
+          id="open-cart"
+          class="cart-button"
+          aria-label="Открыть корзину"
+        >
+          Корзина <b id="cart-count">0</b>
+        </button>
+      </nav>
+    </header>
+    <main id="main-content" tabindex="-1" class="wrap">
+      <p id="notice" class="notice" hidden role="status"></p>
+      <div id="public-panel">
+        <section class="store-hero">
+          <div>
+            <p class="eyebrow">ПРОДУМАННЫЕ ВЕЩИ. ПРОСТЫЕ ФОРМЫ.</p>
+            <h1>Меньше лишнего.<br />Больше вашего.</h1>
+            <p>
+              Предметы, с которыми пространство становится домом. Найдите форму,
+              которая подходит именно вам.
+            </p>
+            <a class="button" href="#catalog">Смотреть коллекцию</a
+            ><small>Учебный магазин · без реальной оплаты и доставки</small>
+          </div>
+          <div class="hero-product">
+            <img
+              src="images/chair.svg"
+              alt="Авторская иллюстрация кресла"
+            /><span>КОЛЛЕКЦИЯ LINE<br /><b>Форма, в которой удобно.</b></span>
+          </div>
+        </section>
+        <section id="catalog" class="section">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">ОСОЗНАННЫЙ ВЫБОР</p>
+              <h2>Ваша новая коллекция</h2>
+            </div>
+            <span
+              id="product-count"
+              role="status"
+              aria-atomic="true"
+              class="subtle"
+              >Загрузка…</span
+            >
+          </div>
+          <form id="filter-form" class="catalog-filters">
+            <div>
+              <label for="search">Поиск</label
+              ><input
+                id="search"
+                placeholder="Название или описание"
+                type="search"
+                maxlength="100"
+                name="search"
+              />
+            </div>
+            <div>
+              <label for="category">Категория</label
+              ><select id="category" name="category">
+                <option value="">Все категории</option>
+              </select>
+            </div>
+            <div>
+              <label for="min-price">Цена от, ₽</label
+              ><input
+                id="min-price"
+                type="number"
+                min="0"
+                step="1"
+                placeholder="0"
+                name="min-price"
+              />
+            </div>
+            <div>
+              <label for="max-price">Цена до, ₽</label
+              ><input
+                id="max-price"
+                type="number"
+                min="0"
+                step="1"
+                placeholder="Любая"
+                name="max-price"
+              />
+            </div>
+            <div>
+              <label for="sort">Порядок</label
+              ><select id="sort" name="sort">
+                <option value="newest">Новинки</option>
+                <option value="price_asc">Сначала дешевле</option>
+                <option value="price_desc">Сначала дороже</option>
+              </select>
+            </div>
+            <button class="button secondary" type="submit">Показать</button>
+          </form>
+          <div id="products" class="products" aria-live="polite"></div>
+          <div class="pagination">
+            <button id="prev-page" class="button secondary">Назад</button
+            ><span id="page-label"></span
+            ><button id="next-page" class="button secondary">Далее</button>
+          </div>
+        </section>
+        <section class="values">
+          <div>
+            <h3>Своё место для каждой вещи</h3>
+            <p>Выбирайте по назначению, форме и настроению.</p>
+          </div>
+          <div>
+            <h3>Понятный выбор</h3>
+            <p>Цена, наличие и описание доступны в карточке.</p>
+          </div>
+          <div>
+            <h3>Без лишних шагов</h3>
+            <p>Корзина сохраняется, пока вы собираете коллекцию.</p>
+          </div>
+        </section>
+      </div>
+      <section id="admin-panel" class="section" hidden>
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">ПАНЕЛЬ МАГАЗИНА</p>
+            <h1>Ваш ассортимент</h1>
+          </div>
+          <div class="actions">
+            <button id="back-public" class="button secondary">В каталог</button
+            ><button id="logout" class="text-button">Выйти</button>
+          </div>
+        </div>
+        <button id="new-product" class="button">Добавить товар</button>
+        <div id="admin-products" class="admin-list"></div>
+        <h2>Сохранённые заявки</h2>
+        <div id="admin-orders" class="admin-list"></div>
+      </section>
+    </main>
+    <footer class="wrap">
+      FORM · учебный fullstack-проект<span
+        >Авторские SVG-иллюстрации · Express + SQLite</span
+      >
+    </footer>
+    <dialog id="cart-dialog" class="cart-dialog" aria-label="Ваша коллекция">
+      <div class="dialog-top">
+        <h2>Ваша коллекция</h2>
+        <button
+          id="close-cart"
+          class="icon-button"
+          aria-label="Закрыть корзину"
+        >
+          ×
+        </button>
+      </div>
+      <div id="cart-lines"></div>
+      <p id="cart-total" class="cart-total"></p>
+      <p id="cart-error" class="error" role="alert"></p>
+      <form id="checkout-form">
+        <label for="checkout-name">Ваше имя</label
+        ><input
+          id="checkout-name"
+          required
+          maxlength="100"
+          autocomplete="name"
+          name="checkout-name"
+        /><label for="checkout-email">Email</label
+        ><input
+          id="checkout-email"
+          type="email"
+          required
+          maxlength="200"
+          autocomplete="email"
+          name="checkout-email"
+          spellcheck="false"
+        /><button id="checkout-submit" class="button full">
+          Сохранить заявку
+        </button>
+        <p class="subtle">
+          Учебный проект: используйте вымышленные контакты. Реальной оплаты,
+          доставки и писем нет.
+        </p>
+      </form>
+      <p id="checkout-result" role="status"></p>
+    </dialog>
+    <dialog id="login-dialog" aria-label="Вход в управление">
+      <form id="login-form">
+        <div class="dialog-top">
+          <h2>Вход в управление</h2>
+          <button
+            id="close-login"
+            type="button"
+            class="icon-button"
+            aria-label="Закрыть"
+          >
+            ×
+          </button>
+        </div>
+        <label for="login-email">Email</label
+        ><input
+          id="login-email"
+          type="email"
+          value="admin@demo.local"
+          required
+          autocomplete="username"
+          name="login-email"
+          spellcheck="false"
+        /><label for="login-password">Пароль</label
+        ><input
+          id="login-password"
+          type="password"
+          required
+          autocomplete="current-password"
+          name="login-password"
+        /><button id="login-submit" class="button full">Войти</button>
+        <p id="login-error" class="error" role="alert"></p>
+      </form>
+    </dialog>
+    <dialog id="product-dialog" aria-label="Карточка товара">
+      <form id="product-form">
+        <h2>Карточка товара</h2>
+        <label for="product-name">Название</label
+        ><input
+          id="product-name"
+          maxlength="100"
+          required
+          name="product-name"
+        /><label for="product-description">Описание</label
+        ><textarea
+          id="product-description"
+          maxlength="1500"
+          rows="3"
+          required
+          name="product-description"
+        ></textarea>
+        <div class="form-grid">
+          <div>
+            <label for="product-category">Категория</label
+            ><select id="product-category" name="product-category"></select>
+          </div>
+          <div>
+            <label for="product-image">Иллюстрация</label
+            ><select id="product-image" name="product-image">
+              <option value="chair">Кресло</option>
+              <option value="lamp">Лампа</option>
+              <option value="table">Столик</option>
+              <option value="vase">Ваза</option>
+              <option value="shelf">Стеллаж</option>
+              <option value="stool">Табурет</option>
+            </select>
+          </div>
+          <div>
+            <label for="product-price">Цена, ₽</label
+            ><input
+              id="product-price"
+              type="number"
+              min="0"
+              max="1000000"
+              step="0.01"
+              required
+              name="product-price"
+            />
+          </div>
+          <div>
+            <label for="product-stock">Остаток, шт.</label
+            ><input
+              id="product-stock"
+              type="number"
+              min="0"
+              max="100000"
+              step="1"
+              required
+              name="product-stock"
+            />
+          </div>
+        </div>
+        <label
+          ><input id="product-active" type="checkbox" name="product-active" />
+          Показывать в каталоге</label
+        >
+        <p id="product-error" class="error" role="alert"></p>
+        <div class="actions">
+          <button class="button" type="submit">Сохранить</button
+          ><button id="close-product" class="button secondary" type="button">
+            Отмена
+          </button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

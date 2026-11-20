@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Точка встречи — запись на консультацию</title>
+    <meta
+      name="description"
+      content="Учебный сервис записи: услуги, свободные слоты, подтверждение и администрирование"
+    />
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="ui.css" />
+    <script src="ui.js" defer></script>
+    <script src="common.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+    <div id="ui-status" class="sr-only" role="status" aria-atomic="true"></div>
+    <header class="wrap header">
+      <a class="brand" href="/"
+        >◒
+        <span
+          >точка встречи<small>консультации и рабочие сессии</small></span
+        ></a
+      >
+      <nav>
+        <a href="#booking">Записаться</a><a href="#contact">Задать вопрос</a
+        ><button id="admin-link" class="text-button" type="button">
+          Для команды
+        </button>
+      </nav>
+    </header>
+    <main id="main-content" tabindex="-1" class="wrap">
+      <p id="notice" class="notice" role="status" hidden></p>
+      <div id="public-panel">
+        <section class="hero">
+          <div>
+            <p class="eyebrow">ПРОСТРАНСТВО ДЛЯ ВАЖНОГО</p>
+            <h1>Найдите время<br />для важного.</h1>
+            <p class="lead">
+              Выберите подходящий формат и удобное время. Мы сохраним запись,
+              чтобы вы могли сосредоточиться на своей задаче.
+            </p>
+            <a class="button" href="#booking">Выбрать время</a>
+            <p class="subtle">
+              Онлайн · По московскому времени · Без оплаты в демо
+            </p>
+          </div>
+          <div class="hero-art" aria-label="Иллюстрация расписания">
+            <div class="art-card">
+              <span>ВАШЕ ВРЕМЯ</span
+              ><strong>Есть место<br />для новых идей.</strong>
+              <div class="art-clock">◷</div>
+              <div class="art-times"><b>10:00</b><b>12:00</b><b>15:00</b></div>
+              <small>Иллюстрация. Доступность проверяется ниже.</small>
+            </div>
+          </div>
+        </section>
+        <section id="booking" class="section">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">ЗАПИСЬ БЕЗ ЛИШНИХ ПИСЕМ</p>
+              <h2>Когда вам удобно?</h2>
+            </div>
+            <p>Три простых шага: формат, время, ваши контакты.</p>
+          </div>
+          <div class="booking-layout">
+            <div>
+              <h3>Формат встречи</h3>
+              <div id="services" class="services" aria-live="polite">
+                Загружаем услуги…
+              </div>
+              <div class="rules">
+                <b>Хорошо знать</b>
+                <p>
+                  Все слоты показаны по Москве (UTC+3). В демо работает один
+                  специалист с 09:00 до 18:00 ежедневно. Подтверждение появится
+                  на экране; email и SMS не отправляются.
+                </p>
+              </div>
+            </div>
+            <div class="panel">
+              <label for="date">Дата встречи</label
+              ><input type="date" id="date" required name="date" />
+              <div class="slot-heading">
+                <h3>Свободное время</h3>
+                <span>Москва · UTC+3</span>
+              </div>
+              <div
+                id="slots"
+                class="slots"
+                role="group"
+                aria-label="Время записи"
+              ></div>
+              <p id="slot-status" class="subtle" role="status"></p>
+              <form id="booking-form">
+                <div class="form-grid">
+                  <div>
+                    <label for="name">Ваше имя</label
+                    ><input
+                      id="name"
+                      required
+                      maxlength="100"
+                      autocomplete="name"
+                      placeholder="Как к вам обращаться"
+                      name="name"
+                    />
+                  </div>
+                  <div>
+                    <label for="phone">Телефон</label
+                    ><input
+                      id="phone"
+                      required
+                      maxlength="40"
+                      autocomplete="tel"
+                      placeholder="+7 …"
+                      name="phone"
+                      type="tel"
+                      inputmode="tel"
+                    />
+                  </div>
+                </div>
+                <label for="email">Email</label
+                ><input
+                  id="email"
+                  type="email"
+                  required
+                  maxlength="200"
+                  autocomplete="email"
+                  placeholder="you@example.ru"
+                  name="email"
+                  spellcheck="false"
+                />
+                <div id="booking-summary" class="summary">
+                  Выберите услугу и время
+                </div>
+                <button id="book-submit" class="button full" type="submit">
+                  Подтвердить запись
+                </button>
+                <p id="booking-error" class="error" role="alert"></p>
+                <small>Учебный проект: используйте вымышленные контакты.</small>
+              </form>
+            </div>
+          </div>
+        </section>
+        <section id="contact" class="contact section">
+          <div>
+            <p class="eyebrow">ОСТАЛИСЬ ВОПРОСЫ?</p>
+            <h2>Давайте начнём<br />с разговора.</h2>
+            <p>
+              Опишите задачу — обращение сохранится в панели команды. Это
+              демонстрация, реальной отправки консультанту нет.
+            </p>
+          </div>
+          <form id="contact-form" class="panel">
+            <label for="contact-name">Имя</label
+            ><input
+              id="contact-name"
+              required
+              maxlength="100"
+              name="contact-name"
+              autocomplete="name"
+            /><label for="contact-email">Email</label
+            ><input
+              id="contact-email"
+              type="email"
+              required
+              maxlength="200"
+              name="contact-email"
+              spellcheck="false"
+              autocomplete="email"
+            /><label for="contact-message">Вопрос</label
+            ><textarea
+              id="contact-message"
+              rows="3"
+              required
+              maxlength="2000"
+              name="contact-message"
+            ></textarea
+            ><button class="button secondary" type="submit">
+              Сохранить обращение
+            </button>
+            <p id="contact-status" role="status"></p>
+          </form>
+        </section>
+      </div>
+      <section id="admin-panel" class="section" hidden>
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">ПАНЕЛЬ КОМАНДЫ</p>
+            <h1>Расписание под контролем</h1>
+          </div>
+          <div class="actions">
+            <button id="back-public" class="button secondary">На сайт</button
+            ><button id="logout" class="text-button">Выйти</button>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="new-service" class="button">Добавить услугу</button
+          ><button id="refresh-admin" class="button secondary">Обновить</button>
+        </div>
+        <h2>Записи</h2>
+        <div id="bookings-list" class="admin-list"></div>
+        <h2>Услуги</h2>
+        <div id="admin-services" class="admin-list"></div>
+        <h2>Обращения</h2>
+        <div id="inquiries-list" class="admin-list"></div>
+      </section>
+    </main>
+    <footer class="wrap">
+      Точка встречи · учебный fullstack-проект
+      <span>Express · SQLite · REST API</span>
+    </footer>
+    <dialog id="login-dialog" aria-label="Вход для команды">
+      <form id="login-form">
+        <div class="dialog-top">
+          <h2>Вход для команды</h2>
+          <button
+            id="close-login"
+            type="button"
+            class="icon-button"
+            aria-label="Закрыть"
+          >
+            ×
+          </button>
+        </div>
+        <p class="subtle">Демонстрационный доступ указан в README.</p>
+        <label for="login-email">Email</label
+        ><input
+          id="login-email"
+          type="email"
+          value="admin@demo.local"
+          required
+          autocomplete="username"
+          name="login-email"
+          spellcheck="false"
+        /><label for="login-password">Пароль</label
+        ><input
+          id="login-password"
+          type="password"
+          required
+          autocomplete="current-password"
+          name="login-password"
+        /><button id="login-submit" class="button full">Войти</button>
+        <p id="login-error" class="error" role="alert"></p>
+      </form>
+    </dialog>
+    <dialog id="service-dialog" aria-labelledby="service-title">
+      <form id="service-form">
+        <h2 id="service-title">Услуга</h2>
+        <label for="service-name">Название</label
+        ><input
+          id="service-name"
+          required
+          maxlength="100"
+          name="service-name"
+        /><label for="service-description">Описание</label
+        ><textarea
+          id="service-description"
+          required
+          maxlength="500"
+          name="service-description"
+        ></textarea>
+        <div class="form-grid">
+          <div>
+            <label for="service-minutes">Длительность, мин.</label
+            ><input
+              id="service-minutes"
+              type="number"
+              min="15"
+              max="180"
+              required
+              name="service-minutes"
+            />
+          </div>
+          <div>
+            <label for="service-price">Стоимость, ₽</label
+            ><input
+              id="service-price"
+              type="number"
+              min="0"
+              max="1000000"
+              step="0.01"
+              required
+              name="service-price"
+            />
+          </div>
+        </div>
+        <label
+          ><input id="service-active" type="checkbox" name="service-active" />
+          Доступна для записи</label
+        >
+        <p id="service-error" class="error" role="alert"></p>
+        <div class="actions">
+          <button class="button" type="submit">Сохранить</button
+          ><button class="button secondary" id="close-service" type="button">
+            Отмена
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="success-dialog" aria-label="Встреча запланирована">
+      <h2>Встреча запланирована</h2>
+      <p id="success-message"></p>
+      <p class="subtle">
+        Сохраните номер записи. В демо уведомления не отправляются.
+      </p>
+      <button id="close-success" class="button">Закрыть подтверждение</button>
+    </dialog>
+  </body>
+</html>

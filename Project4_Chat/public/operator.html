@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pulse Support — рабочее место оператора</title>
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="ui.css" />
+    <script src="ui.js" defer></script>
+    <script src="/socket.io/socket.io.js" defer></script>
+    <script src="operator.js" defer></script>
+  </head>
+  <body class="operator-body">
+    <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+    <div id="ui-status" class="sr-only" role="status" aria-atomic="true"></div>
+    <header class="operator-header">
+      <a class="brand" href="/">pulse<span>SUPPORT WORKSPACE</span></a>
+      <div>
+        <a href="/" target="_blank" rel="noopener">Открыть сайт</a
+        ><button id="operator-logout" class="text-button" hidden>Выйти</button>
+      </div>
+    </header>
+    <section
+      role="main"
+      aria-label="Вход оператора"
+      id="operator-auth"
+      class="auth-card"
+    >
+      <p class="eyebrow">ПАНЕЛЬ КОМАНДЫ</p>
+      <h1>Разговоры,<br />которые важны.</h1>
+      <p>Войдите, чтобы отвечать посетителям в реальном времени.</p>
+      <form id="operator-login">
+        <label for="operator-email">Email</label
+        ><input
+          id="operator-email"
+          type="email"
+          value="admin@demo.local"
+          autocomplete="username"
+          required
+          name="operator-email"
+          spellcheck="false"
+        /><label for="operator-password">Пароль</label
+        ><input
+          id="operator-password"
+          type="password"
+          autocomplete="current-password"
+          required
+          name="operator-password"
+        /><button class="button full">Войти в поддержку</button>
+        <p id="login-error" class="error" role="alert"></p>
+      </form>
+      <small>Демо-пароль: DemoAdmin2026!</small>
+    </section>
+    <main id="operator-workspace" class="operator-workspace" hidden>
+      <aside class="inbox">
+        <div class="inbox-heading">
+          <h2>Входящие</h2>
+          <span id="conversation-count">0</span>
+        </div>
+        <p class="subtle">Выберите диалог для ответа</p>
+        <div id="conversations" class="conversation-list"></div>
+      </aside>
+      <section class="conversation-pane">
+        <div class="conversation-heading">
+          <div>
+            <h2 id="conversation-title">Выберите диалог</h2>
+            <span id="operator-connection" role="status" class="subtle"
+              >Подключаемся…</span
+            >
+          </div>
+          <div>
+            <button id="conversation-status" class="button secondary" disabled>
+              Закрыть диалог</button
+            ><button id="delete-conversation" class="text-button" hidden>
+              Удалить
+            </button>
+          </div>
+        </div>
+        <div
+          id="operator-log"
+          class="message-log"
+          role="log"
+          aria-live="polite"
+          aria-label="Переписка с посетителем"
+        >
+          <p class="empty">Сообщения посетителей появятся здесь.</p>
+        </div>
+        <form id="reply-form" class="message-form">
+          <label for="reply-input" class="sr-only">Ответ посетителю</label
+          ><input
+            id="reply-input"
+            maxlength="2000"
+            required
+            placeholder="Ваш ответ…"
+            disabled
+            name="reply-input"
+          /><button id="reply-send" disabled>Отправить</button>
+        </form>
+        <p id="operator-error" class="error" role="alert"></p>
+      </section>
+    </main>
+  </body>
+</html>
