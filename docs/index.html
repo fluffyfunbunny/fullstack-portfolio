@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Глеб Романцов — фронтенд-разработчик. 3D-симулятор S&C-R, сервис онлайн-записи и ребрендинг Charly Coffee Family.">
+  <meta name="description" content="Глеб Романцов — фронтенд-разработчик. Веб-интерфейсы, автоматизация на Python и 3D-графика в браузере.">
   <meta name="referrer" content="no-referrer">
   <title>Глеб Романцов · Фронтенд и автоматизация</title>
   <link rel="stylesheet" href="portfolio.css">
 </head>
 <body>
-<a class="skip" href="#projects">Перейти к проектам</a>
+<a class="skip" href="#skills">Перейти к навыкам</a>
 <header class="bar" id="top">
   <a class="brand" href="#top">
     <svg viewBox="0 0 34 28" aria-hidden="true"><path d="M9 6 1.8 14 9 22M25 6l7.2 8-7.2 8M20.5 2l-7 24"/></svg>Портфолио
   </a>
-  <nav aria-label="Разделы"><a href="#projects">Проекты</a><a href="#experience">Опыт</a><a href="#education">Образование</a></nav>
+  <nav aria-label="Разделы"><a href="#skills">Навыки</a><a href="#experience">Опыт</a><a href="#projects">Проекты</a><a href="#awards">Награды</a></nav>
   <a class="button dark" href="gleb-portfolio.pdf" download="Gleb-Romantsov.pdf">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v6h5M9 13h6M9 17h4"/></svg>Скачать PDF
   </a>
@@ -26,62 +26,36 @@
       <p class="role">Фронтенд <em>и автоматизация</em></p>
       <p class="bio">Разрабатываю интерфейсы на JavaScript и автоматизирую задачи на Python. Учусь на первом курсе МГТУ им. Н. Э. Баумана.</p>
       <div class="actions">
-        <a class="button" href="#projects">Смотреть проекты</a>
+        <a class="button" href="#skills">Навыки и опыт</a>
         <a class="textlink" href="https://github.com/fluffyfunbunny"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg>GitHub</a>
       </div>
     </div>
     <img class="portrait" src="assets/profile.jpg" width="814" height="1093" alt="Глеб Романцов в горах">
   </section>
 
-  <section id="projects">
-    <h2>Избранные <em>проекты</em></h2>
-    <article>
-      <div class="visual">
-        <a class="shot lunar" href="assets/lunar.jpg" aria-label="Увеличить слайд с интерфейсом S&amp;C-R">
-          <img src="assets/lunar.jpg" alt="Конструктор лунной базы с панелью управления модулями и картой">
-        </a>
-        <div class="captions"><a class="view" href="assets/lunar.jpg">Интерфейс</a><a class="view" href="assets/maps.jpg">Карты рельефа</a></div>
+  <section class="row" id="skills">
+    <h2>Навыки</h2>
+    <div class="skills">
+      <div>
+        <h3>Фронтенд</h3>
+        <p>Верстаю адаптивные страницы по макетам из Figma. Работаю с семантической разметкой и доступностью интерфейсов.</p>
+        <p class="tech">HTML · CSS · JavaScript · TypeScript · React · Bootstrap</p>
       </div>
-      <div class="copy">
-        <p class="type">3D в браузере</p>
-        <h3>S&amp;C-R</h3>
-        <p>В симуляторе можно проследить за движением планет, а затем спроектировать базу на Луне.</p>
-        <p>Я работал над интерфейсом конструктора. Модули можно перемещать, поворачивать и масштабировать. При добавлении нового объекта программа проверяет, не пересекается ли он с другими.</p>
-        <p class="meta">JavaScript · Babylon.js · OpenLayers</p>
-        <div class="links"><a href="https://github.com/fluffyfunbunny/sncr">Код на GitHub</a><a href="https://github.com/fluffyfunbunny/sncr/blob/main/moon.html#L483-L558">Логика размещения</a></div>
+      <div>
+        <h3>Python и автоматизация</h3>
+        <p>Пишу скрипты для рассылок и создаю настольные приложения с графическим интерфейсом.</p>
+        <p class="tech">Python · Tkinter · Django</p>
       </div>
-    </article>
-    <article>
-      <div class="visual">
-        <a class="shot booking" href="assets/booking.png" aria-label="Открыть страницу записи целиком">
-          <img src="assets/booking.png" loading="lazy" alt="Страница сервиса «Точка встречи» с выбором формата и времени консультации">
-        </a>
-        <div class="captions"><a class="view" href="assets/booking.png">Вся страница</a></div>
+      <div>
+        <h3>3D-графика и карты</h3>
+        <p>Добавляю в браузерные 3D-сцены управление объектами и камерой. Накладываю данные на интерактивные карты.</p>
+        <p class="tech">Babylon.js · OpenLayers</p>
       </div>
-      <div class="copy">
-        <p class="type">Демопроект</p>
-        <h3>Онлайн-запись</h3>
-        <p>В сервисе «Точка встречи» клиент выбирает формат консультации, дату и свободное время. Команда видит заявки в своей панели.</p>
-        <p>Если два человека выберут одно время, сервер проверит доступность перед сохранением. Одну встречу нельзя забронировать дважды.</p>
-        <p class="meta">JavaScript · Node.js · Express · SQLite</p>
-        <div class="links"><a href="https://github.com/fluffyfunbunny/fullstack-portfolio/tree/main/booking">Код на GitHub</a><a href="https://github.com/fluffyfunbunny/fullstack-portfolio/blob/main/booking/tests/api.test.js">Тесты API</a></div>
+      <div>
+        <h3>Инструменты</h3>
+        <p class="tech">Git · Figma · Vite · Webpack</p>
       </div>
-    </article>
-    <article>
-      <div class="visual">
-        <a class="shot coffee" href="assets/identity.png" aria-label="Открыть макеты с новым логотипом">
-          <img src="assets/identity.png" loading="lazy" alt="Макеты двух шоперов и термоса с кофейной веткой Charly Coffee Family">
-        </a>
-        <div class="captions"><a class="view" href="assets/identity.png">Фирменный стиль</a><a class="view" href="assets/cup.png">Развёртки стаканчиков</a></div>
-      </div>
-      <div class="copy">
-        <p class="type">1-е место за ребрендинг · 2025</p>
-        <h3>Charly Coffee Family</h3>
-        <p>Вместе с командой «IT-Тринашка» мы разработали новый визуальный стиль семейной кофейни.</p>
-        <p>После интервью и изучения семейных традиций мы выбрали для логотипа кофейную ветку с ягодами и зёрнами. Собрали брендбук и показали, как знак выглядит на стаканчиках, шоперах и термосе.</p>
-        <p class="meta">Figma · Логотип · Брендбук · Упаковка</p>
-      </div>
-    </article>
+    </div>
   </section>
   <section class="row" id="experience">
     <h2>Опыт работы</h2>
@@ -101,13 +75,60 @@
       <p>Прошёл программу профессионального обучения в Воронежском государственном профессионально-педагогическом колледже. Объём программы — 66 академических часов.</p>
     </div>
   </section>
+  <section class="row" id="projects">
+    <h2>Проекты</h2>
+    <div class="works">
+      <details>
+        <summary><span>S&amp;C-R</span><small>3D-симулятор и конструктор лунной базы</small></summary>
+        <p>Я работал над интерфейсом конструктора. На лунном рельефе можно размещать, перемещать и поворачивать модули. Программа проверяет, не пересекаются ли они.</p>
+        <div class="links"><a href="https://github.com/fluffyfunbunny/sncr">Код на GitHub</a><a href="https://github.com/fluffyfunbunny/sncr/blob/main/moon.html#L483-L558">Логика размещения</a></div>
+        <div class="visual">
+        <a class="shot lunar" href="assets/lunar.jpg" aria-label="Увеличить слайд с интерфейсом S&amp;C-R">
+          <img src="assets/lunar.jpg" alt="Конструктор лунной базы с панелью управления модулями и картой">
+        </a>
+        <div class="captions"><a class="view" href="assets/lunar.jpg">Интерфейс</a><a class="view" href="assets/maps.jpg">Карты рельефа</a></div>
+      </div>
+      </details>
+      <details>
+        <summary><span>Символы Воронежской области</span><small>Настольный гид · Python и Tkinter</small></summary>
+        <p>Вместе с напарником мы сделали настольный гид по символам Воронежской области. Написали приложение на Python, а для графического интерфейса использовали Tkinter.</p>
+        <p>В феврале 2025 года представили проект на IX конференции «Естественно-научные открытия и творчество» в Воронеже. Она проходила в рамках регионального этапа Балтийского научно-инженерного конкурса.</p>
+      </details>
+      <details>
+        <summary><span>Точка встречи</span><small>Онлайн-запись · Демопроект</small></summary>
+        <p>Клиент выбирает формат консультации, дату и время. Перед сохранением сервер проверяет, свободно ли время, чтобы избежать двойной записи.</p>
+        <p class="tech">JavaScript · Node.js · Express · SQLite</p>
+        <div class="links"><a href="https://github.com/fluffyfunbunny/fullstack-portfolio/tree/main/booking">Код на GitHub</a><a href="https://github.com/fluffyfunbunny/fullstack-portfolio/blob/main/booking/tests/api.test.js">Тесты API</a></div>
+        <div class="visual">
+        <a class="shot booking" href="assets/booking.png" aria-label="Открыть страницу записи целиком">
+          <img src="assets/booking.png" loading="lazy" alt="Страница сервиса «Точка встречи» с выбором формата и времени консультации">
+        </a>
+        <div class="captions"><a class="view" href="assets/booking.png">Вся страница</a></div>
+      </div>
+      </details>
+      <details>
+        <summary><span>Charly Coffee Family</span><small>Ребрендинг семейной кофейни · 1-е место</small></summary>
+        <p>В команде «IT-Тринашка» мы изучили аудиторию и семейные традиции кофейни. Для логотипа выбрали кофейную ветку с ягодами и зёрнами. Подготовили брендбук и макеты для стаканчиков, шоперов и термоса.</p>
+        <div class="visual">
+        <a class="shot coffee" href="assets/identity.png" aria-label="Открыть макеты с новым логотипом">
+          <img src="assets/identity.png" loading="lazy" alt="Макеты двух шоперов и термоса с кофейной веткой Charly Coffee Family">
+        </a>
+        <div class="captions"><a class="view" href="assets/identity.png">Фирменный стиль</a><a class="view" href="assets/cup.png">Развёртки стаканчиков</a></div>
+      </div>
+      </details>
+    </div>
+  </section>
   <section class="row" id="awards">
     <h2>Награды</h2>
-    <div>
+    <div class="prizes">
+      <h3>1-е место за ребрендинг</h3>
+      <p>Charly Coffee Family · команда «IT-Тринашка» · 2025</p>
       <h3>1-е место на конференции «На пороге открытия»</h3>
       <p>Естественнонаучная номинация · 2025</p>
       <h3>Диплом II степени НОУ ВГУ</h3>
       <p>Доклад о симуляторе и конструкторе космических баз S&amp;C-R на секции компьютерных наук и информационных технологий · 2025</p>
+      <h3>Командный диплом III степени</h3>
+      <p>Секция «Информационные технологии» · проект «Символы Воронежской области» · 2025</p>
     </div>
   </section>
 </main>
@@ -124,7 +145,7 @@ for (const a of document.querySelectorAll('.visual a')) {
   a.addEventListener('click', event => {
     if (!viewer.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
-    const text = a.closest('article').querySelector('h3').textContent;
+    const text = a.closest('details').querySelector('summary span').textContent;
     const caption = a.textContent.trim() || a.querySelector('img').alt;
     document.getElementById('picture-title').textContent = text + ' · ' + caption;
     picture.alt = caption;
